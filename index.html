@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparar os meus números</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e7e7e7;
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .bloco {
+      background: white;
+      padding: 20px;
+      margin-bottom: 35px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    input {
+      padding: 10px;
+      width: 100%;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      background: #2b2b2b;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #444;
+    }
+
+    .resultado {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Comparar números</h1>
+
+  <div class="bloco">
+    <h2>Comparar 2 Números</h2>
+    <form id="form2">
+      <label for="numero_um">Primeiro número:</label>
+      <input type="number" id="numero_um" required>
+
+      <label for="numero_dois">Segundo número:</label>
+      <input type="number" id="numero_dois" required>
+
+      <button type="submit">Comparar</button>
+      <div id="res2" class="resultado"></div>
+    </form>
+  </div>
+
+  <div class="bloco">
+    <h2>Comparar 3 Números</h2>
+    <form id="form3">
+      <label for="primeiro">Primeiro número:</label>
+      <input type="number" id="primeiro" required>
+
+      <label for="segundo">Segundo número:</label>
+      <input type="number" id="segundo" required>
+
+      <label for="terceiro">Terceiro número:</label>
+      <input type="number" id="terceiro" required>
+
+      <button type="submit">Comparar</button>
+      <div id="res3" class="resultado"></div>
+    </form>
+  </div>
+
+<script>
+  document.getElementById("form2").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const numero1 = Number(document.getElementById("numero_um").value);
+    const numero2 = Number(document.getElementById("numero_dois").value);
+    let texto = "";
+
+    if(numero1 === numero2){
+      texto = "Os dois números são iguais.";
+    } else {
+      texto = "Maior: " + Math.max(numero1, numero2) +
+              " | Menor: " + Math.min(numero1, numero2);
+    }
+
+    document.getElementById("res2").innerText = texto;
+  });
+
+  document.getElementById("form3").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const numeroA = Number(document.getElementById("primeiro").value);
+    const numeroB = Number(document.getElementById("segundo").value);
+    const numeroC = Number(document.getElementById("terceiro").value);
+    const lista = [numeroA, numeroB, numeroC];
+    let texto = "";
+
+    const unicos = new Set(lista);
+
+    if(unicos.size === 1){
+      texto = "Os três números são iguais.";
+    } else if(unicos.size === 3){
+      texto = "Todos diferentes. Maior: " + Math.max(...lista) +
+              " | Menor: " + Math.min(...lista);
+    } else {
+      texto = "Maior: " + Math.max(...lista) +
+              " | Menor: " + Math.min(...lista) +
+              " (Há números iguais)";
+    }
+
+    document.getElementById("res3").innerText = texto;
+  });
+</script>
+
+</body>
+</html>
